@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Saga Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border: rgba(99, 102, 241, 0.2);
+            --border-glow: rgba(99, 102, 241, 0.4);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.1);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+        }
+
+        /* ── Header ── */
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.85);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ── Layout ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.05);
+        }
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ── Form ── */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+        }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ── Spinner ── */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Result Panel ── */
+        .result-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 220px;
+            color: var(--text-muted);
+            gap: 0.75rem;
+        }
+        .result-placeholder-icon {
+            font-size: 2.5rem;
+            opacity: 0.4;
+        }
+        .result-content { display: none; }
+        .result-status {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .result-status.success { color: var(--success); }
+        .result-status.failure { color: var(--danger); }
+        .result-fields { display: flex; flex-direction: column; gap: 0.6rem; }
+        .result-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        .result-field-label { color: var(--text-secondary); }
+        .result-field-value {
+            font-weight: 500;
+            font-family: 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        /* ── Table ── */
+        .table-wrapper { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+        }
+        tr:hover td {
+            background: rgba(99, 102, 241, 0.04);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .badge-success { background: var(--success-bg); color: var(--success); }
+        .badge-pending { background: var(--warning-bg); color: var(--warning); }
+        .badge-type {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-light);
+        }
+        .agent-id {
+            font-family: 'SF Mono', 'Cascadia Code', monospace;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+        .refresh-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: auto;
+        }
+        .refresh-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-light);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .container { padding: 1rem; }
+            .btn-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        Agent Saga Platform
+    </div>
+    <div class="status-badge">
+        <span class="status-dot"></span>
+        Ollama phi3:mini · MySQL · Redis
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ── Run Saga + Result ── -->
+    <div class="grid-2">
+
+        <!-- Left: Form -->
+        <div class="card">
+            <div class="card-title">🚀 Run Order Saga</div>
+            <div class="form-group">
+                <label for="orderId">Order ID</label>
+                <input type="text" id="orderId" value="ORD-456" placeholder="e.g. ORD-456">
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount ($)</label>
+                <input type="number" id="amount" value="149.99" step="0.01" min="0">
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="runBtn" onclick="runSaga()">
+                    <span class="spinner" id="spinner"></span>
+                    <span id="runLabel">▶ Execute Saga</span>
+                </button>
+                <button class="btn btn-danger" id="failBtn" onclick="runFailure()">
+                    💥 Test Failure
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Result -->
+        <div class="card">
+            <div class="card-title">📊 Latest Result</div>
+            <div class="result-placeholder" id="placeholder">
+                <div class="result-placeholder-icon">🤖</div>
+                <div>Run a saga to see results</div>
+            </div>
+            <div class="result-content" id="resultContent">
+                <div class="result-status" id="resultStatus"></div>
+                <div class="result-fields" id="resultFields"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Compensation Table ── -->
+    <div class="card">
+        <div class="card-title">
+            📋 Compensation Registry
+            <button class="refresh-btn" onclick="loadCompensations()">↻ Refresh</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Command</th>
+                        <th>Agent</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody id="compTable">
+                    <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = '';
+
+    // ── Run saga (success path) ──
+    async function runSaga() {
+        const orderId = document.getElementById('orderId').value || 'ORD-456';
+        const amount = parseFloat(document.getElementById('amount').value) || 99.99;
+        await executeSaga(orderId, amount);
+    }
+
+    // ── Run saga (failure path) ──
+    async function runFailure() {
+        const amount = parseFloat(document.getElementById('amount').value) || 99.99;
+        await executeSaga('ORD-FAIL', amount);
+    }
+
+    async function executeSaga(orderId, amount) {
+        const btn = document.getElementById('runBtn');
+        const failBtn = document.getElementById('failBtn');
+        const spinner = document.getElementById('spinner');
+        const label = document.getElementById('runLabel');
+
+        btn.disabled = true;
+        failBtn.disabled = true;
+        spinner.style.display = 'block';
+        label.textContent = 'Running…';
+
+        try {
+            const res = await fetch(API + '/api/orders/process', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderId, amount })
+            });
+            const data = await res.json();
+            showResult(data);
+            loadCompensations();
+        } catch (err) {
+            showResult({ success: false, error: err.message, orderId, agentId: 'N/A', paymentId: null });
+        } finally {
+            btn.disabled = false;
+            failBtn.disabled = false;
+            spinner.style.display = 'none';
+            label.textContent = '▶ Execute Saga';
+        }
+    }
+
+    function showResult(data) {
+        document.getElementById('placeholder').style.display = 'none';
+        const content = document.getElementById('resultContent');
+        content.style.display = 'block';
+
+        const status = document.getElementById('resultStatus');
+        status.className = 'result-status ' + (data.success ? 'success' : 'failure');
+        status.innerHTML = data.success
+            ? '✅ Saga Succeeded'
+            : '❌ Saga Failed';
+
+        const fields = [
+            ['Order', data.orderId],
+            ['Agent', data.agentId],
+            ['Payment', data.paymentId || '—'],
+        ];
+        if (data.error) fields.push(['Error', data.error]);
+
+        document.getElementById('resultFields').innerHTML = fields.map(([l, v]) =>
+            `<div class="result-field">
+                <span class="result-field-label">${l}</span>
+                <span class="result-field-value">${v}</span>
+            </div>`
+        ).join('');
+    }
+
+    // ── Load compensation entries ──
+    async function loadCompensations() {
+        try {
+            const res = await fetch(API + '/api/compensations');
+            const data = await res.json();
+
+            const tbody = document.getElementById('compTable');
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No compensation entries yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(e => `
+                <tr>
+                    <td><strong>${e.stepName}</strong></td>
+                    <td><span class="badge badge-type">${e.commandType}</span></td>
+                    <td><span class="agent-id">${e.agentId.substring(0, 8)}…</span></td>
+                    <td>${e.executed
+                        ? '<span class="badge badge-success">✓ Completed</span>'
+                        : '<span class="badge badge-pending">● Registered</span>'
+                    }</td>
+                    <td style="color: var(--text-muted); font-size: 0.78rem">${formatTime(e.createdAt)}</td>
+                </tr>
+            `).join('');
+        } catch (err) {
+            document.getElementById('compTable').innerHTML =
+                `<tr><td colspan="5" class="empty-state">Failed to load: ${err.message}</td></tr>`;
+        }
+    }
+
+    function formatTime(ts) {
+        if (!ts) return '—';
+        const d = new Date(ts);
+        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    // Load on page load
+    loadCompensations();
+</script>
+
+</body>
+</html>
